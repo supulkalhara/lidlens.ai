@@ -4,6 +4,8 @@
 
 LidLens.ai is an end-to-end system that unlocks password-protected credit card PDFs, extracts every transaction using local + cloud LLMs, and surfaces your finances through a beautiful secure dashboard — all without sending raw financial data to external services.
 
+**Architecture:** system view, pipeline flow, PII-protected extraction sequence, Kubernetes deployment and known limits, as diagrams → **[docs/architecture.md](docs/architecture.md)**
+
 ---
 
 ## 📸 Screenshots
