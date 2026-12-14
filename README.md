@@ -314,7 +314,8 @@ Every LLM call is wrapped by LLM Guard:
 - **Input scan**: credit card numbers, names, emails, phone numbers are anonymised to tokens (e.g. `PERSON_abc123`) before the prompt is sent
 - **Output scan**: responses are checked for leaked PII — tokens are re-mapped to originals only in memory, never logged
 - Configure which entities to detect in `config.yaml → pii_guard.entities`
-- Graceful degradation: if `llm-guard` isn't installed, the pipeline continues without PII scanning (logged warning)
+- Fails closed: if the guard is enabled (the default) and `llm-guard` cannot load, or a scan errors, nothing is sent to Groq. Set `pii_guard.enabled: false` to opt out explicitly
+- llm-guard pulls in spaCy, which does not load on Python 3.14 yet; use Python 3.11 or 3.12 (the Docker image uses 3.11)
 
 ### Deterministic LLM
 

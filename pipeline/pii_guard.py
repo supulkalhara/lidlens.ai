@@ -2,8 +2,9 @@
 PII Guard — wraps LLM prompts/responses using LLM Guard sanitization.
 
 Corrected imports for llm-guard v0.3.x.
-Falls back gracefully if llm-guard is not installed or fails to import
-(the pipeline still runs, just without PII scanning).
+Fails closed: if the guard is enabled (the default) but llm-guard cannot load,
+or a scan errors, it raises instead of letting unmasked text reach a cloud model.
+Set pii_guard.enabled: false in config.yaml to opt out explicitly.
 """
 
 import logging
@@ -23,16 +24,16 @@ try:
     from llm_guard.vault import Vault
     _guard_available = True
     log.info("LLM Guard loaded successfully")
-except ImportError as e:
-    log.warning(f"LLM Guard not available — PII scanning disabled. ({e})")
+except Exception as e:  # ImportError, or a dependency that fails to load (e.g. spaCy on Python 3.14)
+    log.warning(f"LLM Guard could not load ({e}); PIIGuard will refuse to run while enabled.")
 
 
 class PIIGuard:
     """
     Wraps LLM Guard's Anonymize/Deanonymize scanners.
 
-    Gracefully degrades: if llm-guard is not installed or pii_guard.enabled
-    is False in config.yaml, all methods become no-ops.
+    If pii_guard.enabled is False in config.yaml, all methods are no-ops.
+    If it is True and llm-guard is missing, construction raises.
 
     Usage:
         guard = PIIGuard()
@@ -44,12 +45,16 @@ class PIIGuard:
     def __init__(self):
         config = get_config()
         pii_config = config.get("pii_guard", {})
-        self.enabled = pii_config.get("enabled", True) and _guard_available
+        self.enabled = pii_config.get("enabled", True)
 
         if not self.enabled:
-            if pii_config.get("enabled", True) and not _guard_available:
-                log.warning("pii_guard.enabled=true in config but llm-guard is not installed. Skipping PII scanning.")
+            log.warning("pii_guard.enabled=false: text is sent to the cloud model without anonymisation.")
             return
+        if not _guard_available:
+            raise RuntimeError(
+                "pii_guard.enabled=true but llm-guard is not installed. Refusing to send text to a "
+                "cloud model. Install llm-guard, or set pii_guard.enabled: false to opt out."
+            )
 
         self.entities = pii_config.get("entities", [
             "CREDIT_CARD", "PERSON", "EMAIL_ADDRESS", "PHONE_NUMBER", "IBAN_CODE"
@@ -80,8 +85,7 @@ class PIIGuard:
                 log.info(f"    🛡️  PII anonymized (risk: {risk_score:.2f})")
             return sanitized
         except Exception as e:
-            log.warning(f"    ⚠️  PII input scan error: {e} — passing text through")
-            return text
+            raise RuntimeError(f"PII input scan failed; refusing to send unmasked text: {e}") from e
 
     def sanitize_output(self, text: str) -> str:
         """Deanonymize tokens in LLM output (restores originals in memory only)."""

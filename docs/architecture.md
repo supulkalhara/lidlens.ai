@@ -150,4 +150,6 @@ Written down so they can be fixed in order.
 - **The main extraction path is Groq, not Ollama.** Ollama is the fallback when a Groq call errors. The text is anonymised first, but transaction text does reach the cloud model.
 - **The RAG index is written but not yet read during extraction.** `rag_engine.py` can retrieve similar past transactions as few-shot examples, but `pdf_extraction.py` does not call it, so category learning is not active in the current path.
 - **Egress is open.** `lidlens-netpol` restricts ingress to ingress-nginx and allows all outbound traffic, because the pipeline needs Groq, Ollama, the Prefect server and a currency API. Pinning egress to those hosts would need an egress proxy or FQDN-aware policy.
+- **Anonymisation is detection-based.** LLM Guard (Presidio) masks the entity types listed in `config.yaml`; an identifier it does not recognise is sent as is. The guard is on by default and fails closed, so a missing library or a scan error stops the call rather than sending raw text.
+- **Decrypted PDFs are written to disk** in `card_statements_unlocked/` (see section 5), so the data volume should be treated as sensitive.
 - **Single replica.** The shared PVC is the coordination point, so the pod does not scale horizontally.

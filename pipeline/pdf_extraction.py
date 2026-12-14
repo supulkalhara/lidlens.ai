@@ -43,15 +43,11 @@ def _get_groq_client():
 
 
 def _get_pii_guard():
-    """Lazy-load PII guard if enabled in config."""
-    config = get_config()
-    if config.get("pii_guard", {}).get("enabled", False):
-        try:
-            from pii_guard import PIIGuard
-            return PIIGuard()
-        except ImportError:
-            print("⚠️  PII guard enabled but llm-guard not installed. Proceeding without it.")
-    return None
+    """Load the PII guard. On unless config.yaml opts out; raises if it cannot run."""
+    if not get_config().get("pii_guard", {}).get("enabled", True):
+        return None
+    from pii_guard import PIIGuard
+    return PIIGuard()
 
 
 # -------------------- PDF --------------------

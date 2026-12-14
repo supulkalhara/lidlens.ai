@@ -32,7 +32,7 @@ llm:
     max_tokens: 8192
 
 pii_guard:
-  enabled: false
+  enabled: true
   entities:
     - CREDIT_CARD
     - PERSON

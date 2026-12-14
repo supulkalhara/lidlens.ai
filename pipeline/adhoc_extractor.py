@@ -53,6 +53,16 @@ def process_with_groq(text, filename):
             "dashboard_config": {"primary_widget": "Pie", "accent_color": "#0ea5e9"}
         })
 
+    # Anonymise before anything leaves the machine; fail closed if the guard cannot run
+    try:
+        from pii_guard import PIIGuard
+        guard = PIIGuard()
+        text = guard.sanitize_input(text[:8000])
+        filename = guard.sanitize_input(filename)
+    except RuntimeError as e:
+        log.error(str(e))
+        return json.dumps({"error": str(e)})
+
     # Prompt identifies the doc type and extracts key metrics
     prompt = f"""
     ### LidLens.ai - Master Financial Extractor (BYOD)
@@ -129,7 +139,7 @@ def process_with_groq(text, filename):
         }
         res = requests.post(url, headers=headers, json=data, timeout=30)
         res.raise_for_status()
-        return res.json()["choices"][0]["message"]["content"]
+        return guard.sanitize_output(res.json()["choices"][0]["message"]["content"])
     except Exception as e:
         log.error(f"Groq API error: {e}")
         return json.dumps({"error": str(e)})
