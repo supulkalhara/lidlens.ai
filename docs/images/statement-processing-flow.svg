@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340" role="img" aria-labelledby="title desc"><title id="title">From a statement to the spending dashboard</title><desc id="desc">The watcher starts the Prefect pipeline. Extracted text passes through the configured PII guard before model processing. The dashboard reads per-statement JSON. CSV export and optional indexing are separate downstream steps.</desc>
+<rect width="880" height="340" rx="12" fill="#f8fafc"/>
+<text x="25" y="40" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="24" text-anchor="start" fill="#203649">From a statement to the spending dashboard</text>
+<polyline points="272,115 316,115" fill="none" stroke="#456075" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="316,115 307,111 307,119" fill="#456075"/>
+<polyline points="562,115 606,115" fill="none" stroke="#456075" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="606,115 597,111 597,119" fill="#456075"/>
+<polyline points="730,150 730,192 440,192 440,238" fill="none" stroke="#456075" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="440,238 444,229 436,229" fill="#456075"/>
+<text x="576" y="185" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#203649">model output</text>
+<polyline points="318,275 274,275" fill="none" stroke="#456075" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="274,275 283,279 283,271" fill="#456075"/>
+<polyline points="562,275 606,275" fill="none" stroke="#456075" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="606,275 597,271 597,279" fill="#456075"/>
+<rect x="28" y="80" width="244" height="70" rx="10" fill="#e9f2ff" stroke="#28527a" stroke-width="1.6"/>
+<text x="150" y="109" font-family="Helvetica, Arial, sans-serif" font-weight="650" font-size="19" text-anchor="middle" fill="#28527a">PDF in watch folder</text>
+<text x="150" y="133" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle" fill="#203649">Watcher starts a Prefect flow</text>
+<rect x="318" y="80" width="244" height="70" rx="10" fill="#e9f2ff" stroke="#28527a" stroke-width="1.6"/>
+<text x="440" y="109" font-family="Helvetica, Arial, sans-serif" font-weight="650" font-size="19" text-anchor="middle" fill="#28527a">Unlock and read</text>
+<text x="440" y="133" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle" fill="#203649">Card profile and PDF text</text>
+<rect x="608" y="80" width="244" height="70" rx="10" fill="#fff1d8" stroke="#785320" stroke-width="1.6"/>
+<text x="730" y="109" font-family="Helvetica, Arial, sans-serif" font-weight="650" font-size="19" text-anchor="middle" fill="#785320">Extract transactions</text>
+<text x="730" y="133" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle" fill="#203649">PII guard, Groq, Ollama fallback</text>
+<rect x="28" y="240" width="244" height="70" rx="10" fill="#e6f5ed" stroke="#29634c" stroke-width="1.6"/>
+<text x="150" y="269" font-family="Helvetica, Arial, sans-serif" font-weight="650" font-size="19" text-anchor="middle" fill="#29634c">CSV and optional index</text>
+<text x="150" y="293" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle" fill="#203649">Exports and ChromaDB</text>
+<rect x="318" y="240" width="244" height="70" rx="10" fill="#e6f5ed" stroke="#29634c" stroke-width="1.6"/>
+<text x="440" y="269" font-family="Helvetica, Arial, sans-serif" font-weight="650" font-size="19" text-anchor="middle" fill="#29634c">Statement JSON</text>
+<text x="440" y="293" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle" fill="#203649">One file per statement</text>
+<rect x="608" y="240" width="244" height="70" rx="10" fill="#e9f2ff" stroke="#28527a" stroke-width="1.6"/>
+<text x="730" y="269" font-family="Helvetica, Arial, sans-serif" font-weight="650" font-size="19" text-anchor="middle" fill="#28527a">Spending dashboard</text>
+<text x="730" y="293" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="15" text-anchor="middle" fill="#203649">Next.js transaction views</text>
+</svg>
