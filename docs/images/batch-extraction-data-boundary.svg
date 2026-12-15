@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="432" viewBox="0 0 880 432" role="img" aria-labelledby="title desc">
+<title id="title">Which statement data crosses the network?</title><desc id="desc">The batch path unlocks PDFs and reads text on the application host. Scanned prompt chunks go to Groq and model responses return for local decoding. Local storage holds PDFs, restored output and derived rows.</desc>
+<rect x="0" y="0" width="880" height="432" rx="0" fill="#f7f9fb" stroke="none"/>
+<text x="30" y="43" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#172e42">Which statement data crosses the network?</text>
+<rect x="28" y="74" width="357" height="303" rx="12" fill="#e3f1eb" stroke="#a6c7bb"/>
+<rect x="530" y="74" width="322" height="303" rx="12" fill="#e6edf8" stroke="#a6bfd8"/>
+<text x="48" y="112" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#172e42">Application host</text>
+<text x="551" y="112" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#172e42">Groq API</text>
+<text x="48" y="160" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="start" fill="#172e42">Original and unlocked PDFs</text>
+<text x="48" y="184" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e42">Local files under data/</text>
+<text x="48" y="237" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="start" fill="#172e42">Prompt preparation</text>
+<text x="48" y="261" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e42">Split page text and mask identifiers</text>
+<text x="48" y="314" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="start" fill="#172e42">Decoded transaction rows</text>
+<text x="48" y="338" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e42">Write JSON, export CSV, read in UI</text>
+<text x="551" y="181" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="start" fill="#172e42">Receives prompt text</text>
+<text x="551" y="206" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e42">Recognized identifiers are masked</text>
+<text x="551" y="226" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e42">when the input guard is enabled.</text>
+<text x="551" y="285" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="start" fill="#172e42">Returns model output</text>
+<text x="551" y="310" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172e42">The host parses transaction arrays.</text>
+<line x1="388" y1="205" x2="527" y2="205" stroke="#275975" stroke-width="2"/>
+<polygon fill="#275975" points="527.0,205.0 518.0,201.0 518.0,209.0"/>
+<text x="457" y="192" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#172e42">text chunks</text>
+<line x1="527" y1="299" x2="388" y2="299" stroke="#275975" stroke-width="2"/>
+<polygon fill="#275975" points="388.0,299.0 397.0,303.0 397.0,295.0"/>
+<text x="457" y="286" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#172e42">response</text>
+<text x="29" y="410" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172e42">If the Groq call fails, the batch extractor can call the configured Ollama endpoint.</text>
+</svg>
